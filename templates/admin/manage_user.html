@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users</title>
+</head>
+<body>
+    <h1>User List</h1>
+    <form method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by name or ID"
+        value="{{ request.args.get('search', '') }}"
+    >
+    <button>Search</button>
+    </form>
+    <table border="1">
+        <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Account Status</th>
+            <th>Approval Status</th>
+            <th>Actions</th>
+        </tr>
+        {% if not users %}
+
+        <tr>
+            <td colspan="7">No users found.</td>    
+        </tr>
+        {%else%}
+        {% for user in users %}
+        <tr>
+            <td>{{ user.user_id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone }}</td>
+            <td>{{ user.account_status }}</td>
+            <td>{{ user.approval_status }}</td>
+            <td>
+            {% if user.account_status == 'Active' %}
+                <form action="/admin/users/blacklist/{{ user.user_id }}" method="POST">
+                    <button type="submit">Blacklist</button>
+                </form>
+            {% else %}
+                <form action="/admin/users/activate/{{ user.user_id }}" method="POST">
+                    <button type="submit">Activate</button>
+                </form>
+            {% endif %}
+            <a href="/admin/users/history/{{ user.user_id }}">History</a>
+        </td>
+
+        </tr>
+        {% endfor %}
+        {%endif%}
+    </table>
+    <br><br>
+    <a href="/admin/dashboard">Back to Dashboard</a>
+</body>
+</html>

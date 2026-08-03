@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Treks</title>
+</head>
+<body>
+    <h1>Trek List</h1>
+    <table border="1">
+        <tr>
+            <th>Trek Name</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Difficulty Level</th>
+            <th>Duration (days)</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Available Slots</th>
+            <th>Price</th>
+            <th>Staff Id</th>
+            <th>Actions</th>
+        </tr>
+        {% for trek in treks %}
+        <tr>
+            <td>{{ trek.name }}</td>
+            <td>{{ trek.location }}</td>
+            <td>{{ trek.status }}</td>
+            <td>{{ trek.difficulty }}</td>
+            <td>{{ trek.duration }}</td>
+            <td>{{ trek.start_date.strftime('%d-%m-%Y') }}</td>
+            <td>{{ trek.end_date.strftime('%d-%m-%Y') }}</td>
+            <td>{{ trek.available_slots }}</td>
+            <td>{{ trek.price }}</td>
+            <td>
+            {% if trek.staff_profile %}
+                {{ trek.staff_profile.user.name }}
+            {% else %}
+                Unassigned
+            {% endif %}
+            </td>
+            <td>
+                <a href="/admin/treks/edit/{{ trek.trek_id }}">Edit</a> |
+                <form action="/admin/treks/remove/{{ trek.trek_id }}" method="POST" style="display:inline;">
+                <button type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/admin/treks/add">Add New Trek</a>
+    <br><br>
+    <a href="/admin/dashboard">Back to Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Profile</title>
+</head>
+<body>
+    <h1>Staff Details</h1>
+    <p><strong>Name:</strong> {{ staff.name }}</p>
+    <p><strong>Email:</strong> {{ staff.email }}</p>
+    <p><strong>Phone:</strong> {{ staff.phone }}</p>
+    <p><strong>Account Status:</strong> {{ staff.account_status }}</p>
+    <p><strong>Approval Status:</strong> {{ staff.approval_status }}</p>
+    <p><strong>Experience:</strong> {{ staff.staff_profile.experience }}</p>
+    <p><strong>Education:</strong> {{ staff.staff_profile.education }}</p>
+    <p><strong>Company Last Worked For:</strong> {{ staff.staff_profile.company_last_worked }}</p>
+
+    <h2>Assigned Treks</h2>
+    {% if staff.staff_profile.treks %}
+    <table border="1">
+        <tr>
+            <th>Trek Name</th>
+            <th>Location</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Duration</th>
+            <th>Difficulty</th>
+            <th>Available Slots</th>
+            <th>Status</th>
+        </tr>
+        {% for trek in staff.staff_profile.treks %}
+        <tr>
+            <td>{{ trek.name }}</td>
+            <td>{{ trek.location }}</td>
+            <td>{{ trek.start_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ trek.end_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ trek.duration }}</td>
+            <td>{{ trek.difficulty }}</td>
+            <td>{{ trek.available_slots }}</td>
+            <td>{{ trek.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No treks assigned.</p>
+    {% endif %} 
+    <br><br>
+    <a href="/admin/staffs">Back to Staff</a>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+    <h1>Register</h1>
+    <form method="POST" action="/register/{{ role }}">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br>
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone" required>
+        <br>
+        {%if role == 'staff'%}
+            <label for="experience">Experience:</label>
+            <input type="number" id="experience" name="experience" required>
+            <br>
+            <label for="company_last_worked">Company Last Worked For:</label>
+            <input type="text" id="company_last_worked" name="company_last_worked" required>
+            <br>
+            <label for="education">Education:</label>
+            <input type="text" id="education" name="education" required>
+            <br>
+        {%endif%}
+        <label for="passwd">Password:</label>
+        <input type="password" id="passwd" name="passwd" required>
+        <br>
+        <label for="repasswd">Re-enter Password:</label>
+        <input type="password" id="repasswd" name="repasswd" required>
+        <br>
+        <button type="submit" id="register-btn">Register</button>
+    </form>
+</body>
+</html>

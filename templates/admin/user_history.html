@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User History</title>
+</head>
+<body>
+    <h1>User History</h1>
+    {% if user %}
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Phone:</strong> {{ user.phone }}</p>
+    <p><strong>Account Status:</strong> {{ user.account_status }}</p>
+    <p><strong>Approval Status:</strong> {{ user.approval_status }}</p>
+    {% else %}
+    <p>User not found.</p>
+    {% endif %}
+    <h2>Booking History</h2>
+    {% if user.bookings %}
+    <table border="1">
+        <tr>
+            <th>Booking ID</th>
+            <th>Trek Name</th>
+            <th>Booking Date</th>
+            <th>Number of People</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+        </tr>
+        {% for booking in user.bookings %}
+        <tr>
+            <td>{{ booking.booking_id }}</td>
+            <td>{{ booking.trek.name }}</td>
+            <td>{{ booking.booking_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ booking.number_of_people }}</td>
+            <td>{{ booking.total_amount }}</td>
+            <td>{{ booking.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Bookings not found.</p>
+    {% endif %}
+    <br><br>
+    <a href="/admin/users">Back to Users</a>
+</body>
+</html>

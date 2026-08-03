@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Staff</title>
+</head>
+<body>
+    <h1>Staff List</h1>
+    <form method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by name or ID"
+        value="{{ request.args.get('search', '') }}"
+    >
+    <button>Search</button>
+    </form>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Account Status</th>
+            <th>Approval Status</th>
+            <th>Actions</th>
+        </tr>
+        {% if staff_profiles %}
+        {% for staff in staff_profiles %}
+        <tr>
+            <td>{{ staff.user_id }}</td>
+            <td>{{ staff.name }}</td>
+            <td>{{ staff.email }}</td>
+            <td>{{ staff.phone }}</td>
+            <td>{{ staff.account_status }}</td>
+            <td>{{ staff.approval_status }}</td>
+            <td>
+                {% if staff.approval_status == 'Pending' %}
+                    <form action="/admin/staff/approve/{{ staff.user_id }}" method="post" style="display:inline;">
+                        <button type="submit">Approve</button>
+                    </form>
+                    <form action="/admin/staff/reject/{{ staff.user_id }}" method="post" style="display:inline;">
+                        <button type="submit">Reject</button>
+                    </form>
+                {% elif staff.approval_status == 'Rejected' %}
+                <form action="/admin/staff/approve/{{ staff.user_id }}" method="POST" style="display:inline;">
+                    <button type="submit">Approve</button>
+                </form>
+                {% elif staff.approval_status == 'Approved' %}
+                    {% if staff.account_status == 'Active' %}
+                    <form action="/admin/staff/blacklist/{{ staff.user_id }}" method="post" style="display:inline;">
+                        <button type="submit">Blacklist</button>
+                    </form>
+                    {% else %}
+                    <form action="/admin/staff/activate/{{ staff.user_id }}" method="post" style="display:inline;">
+                            <button type="submit">Activate</button>
+                    </form>
+                    {% endif %}
+                {% endif %}
+                <br>
+                <a href="/admin/staff/profile/{{ staff.user_id }}">Profile</a>
+            </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr>
+            <td colspan="7">No staff found.</td>
+        </tr>
+        {% endif %}
+    </table>
+    <br><br>
+    <a href="/admin/dashboard">Back to Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trek Form</title>
+</head>
+<body>
+    <h1>{{ 'Edit Trek' if trek else 'Add New Trek' }}</h1>
+    <form method="POST" action="{{ form_action }}">
+        <label for="name">Trek Name:</label>
+        <input type="text" id="name" name="name" value="{{ trek.name if trek else '' }}" required>
+        <br><br>
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location" value="{{ trek.location if trek else '' }}" required>
+        <br><br>
+        <label for="status">Status:</label>
+        <select id="status" name="status" required>
+            <option value="Pending" {{ 'selected' if trek and trek.status == 'Pending' else '' }}>Pending</option>
+            <option value="Open" {{ 'selected' if trek and trek.status == 'Open' else '' }}>Open</option>
+        </select>
+        <br><br>
+        <label for="difficulty">Difficulty Level:</label>
+        <select id="difficulty" name="difficulty"  required>
+            <option value="Easy" {{ 'selected' if trek and trek.difficulty == 'Easy' else '' }}>Easy</option>
+            <option value="Medium" {{ 'selected' if trek and trek.difficulty == 'Medium' else '' }}>Medium</option>
+            <option value="Hard" {{ 'selected' if trek and trek.difficulty == 'Hard' else '' }}>Hard</option>
+        </select>
+        <br><br>
+        <label for="start_date">Start Date:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ trek.start_date.strftime('%Y-%m-%d') if trek else '' }}" required>
+        <br><br>
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ trek.end_date.strftime('%Y-%m-%d') if trek else '' }}" required>
+        <br><br>
+        <label for="available_slots">Available Slots:</label>
+        <input type="number" id="available_slots" name="available_slots" value="{{ trek.available_slots if trek else '' }}" min="1" required>
+        <br><br>
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="price" value="{{ trek.price if trek else '' }}" min="1" required>
+        <br><br>
+        <label for="staff_id">Assign Staff:</label>
+        <select name="staff_id">
+        <option value="">--Unassigned--</option>
+            {% for staff in staffs %}
+                <option value="{{ staff.user_id }}" {{ 'selected' if trek and trek.staff_id == staff.user_id else '' }}>
+                    {{ staff.name }}
+                </option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <button type="submit">{{ 'Update Trek' if trek else 'Add Trek' }}</button>
+        <a href="/admin/treks">Back</a>
+    </form>
+    
+</body>
+</html>

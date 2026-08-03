@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Welcome {{session['name']}}!</h1>
+    <p>Total User: {{total_users}}</p>
+    <p>Total Staff: {{total_staff}}</p>
+    <p>Total treks: {{total_treks}}</p>
+    <p>Total Bookings: {{total_bookings}}</p>
+    <a href="/admin/users">Manage Users</a><br>
+    <a href="/admin/staffs">Manage Staff</a><br>
+    <a href="/admin/treks">Manage Treks</a><br>
+    <a href="/logout">Logout</a>
+</body>
+</html>

@@ -13,10 +13,10 @@ class User(db.Model):
     role = db.Column(db.String(20), nullable=False)
     approval_status = db.Column(db.String(20)) # Pending, Approved, Rejected
     account_status = db.Column(db.String(20),default='Active')  # Active, Blacklisted
-    registered_at = db.Column(db.DateTime, default=datetime.utcnow)
+    registered_at = db.Column(db.DateTime, default=datetime.now)
 
-    staff_profile = db.relationship('StaffProfile', back_populates='user', uselist=False)
-    bookings = db.relationship('Booking', back_populates='user')
+    staff_profile = db.relationship('StaffProfile', back_populates='user', uselist=False,cascade="all, delete-orphan")
+    bookings = db.relationship('Booking', back_populates='user',cascade="all, delete-orphan")
 
 class StaffProfile(db.Model):
     __tablename__ = 'staff_profiles'
@@ -26,7 +26,7 @@ class StaffProfile(db.Model):
     company_last_worked= db.Column(db.String(100))
 
     user = db.relationship('User', back_populates='staff_profile')
-    treks = db.relationship('Trek', back_populates='staff_profile')
+    treks = db.relationship('Trek', back_populates='staff_profile',cascade="all, delete-orphan")
 
 class Trek(db.Model):
     __tablename__ = 'trek'
@@ -50,7 +50,7 @@ class Booking(db.Model):
     booking_id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.user_id'), nullable=False)
     trek_id = db.Column(db.Integer, db.ForeignKey('trek.trek_id'), nullable=False)
-    booking_date = db.Column(db.DateTime, default=datetime.utcnow)
+    booking_date = db.Column(db.DateTime, default=datetime.now)
     number_of_people = db.Column(db.Integer, nullable=False)
     total_price = db.Column(db.Numeric(10, 2), nullable=False)
     status = db.Column(db.String(20), default='Booked')  # Booked, Cancelled
