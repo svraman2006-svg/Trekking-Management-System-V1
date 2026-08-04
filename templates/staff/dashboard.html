@@ -7,6 +7,54 @@
 </head>
 <body>
     <h1>Welcome {{session['name']}}!</h1>
-    <p>Your role: {{session['role']}}</p>
+    <p>Total Participants: {{total_participants}}</p>
+    <br>
+    <p>Total treks: {{treks|length}}</p>
+    <br><br>
+    <a href="/staff/users">View All Participants</a><br>
+
+    <a href="/staff/profile">Profile</a><br>
+
+    <h2>Assigned Treks</h2>
+     
+    <table border="1">
+        <tr>
+            <th>Trek ID</th>
+            <th>Trek Name</th>
+            <th>Location</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Duration</th>
+            <th>Difficulty</th>
+            <th>Available Slots</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% if treks %} 
+        {% for trek in treks %}
+        <tr>
+            <td>{{ trek.trek_id }}</td>
+            <td>{{ trek.name }}</td>
+            <td>{{ trek.location }}</td>
+            <td>{{ trek.start_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ trek.end_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ trek.duration }}</td>
+            <td>{{ trek.difficulty }}</td>
+            <td>{{ trek.available_slots }}</td>
+            <td>{{ trek.status }}</td>
+            <td>
+            <a href="/staff/trek/{{ trek.trek_id }}">Manage</a>
+            <a href="/staff/trek/{{ trek.trek_id }}/participants">Participants</a>
+            </td>
+        </tr>
+        {% endfor %}
+        {%else%}
+        <tr>  
+            <td colspan="10">No Treks Assigned</td>
+        </tr>
+        {%endif%}
+    </table>
+    <br><br>
+    <a href="/logout">Logout</a>
 </body>
 </html>

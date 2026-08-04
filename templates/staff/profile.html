@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body>
+    <h1>Staff Details</h1>
+    <h2>{{ staff.name }}</h2>
+    <p>Id: {{ staff.user_id }}</p>
+    <p>Email: {{ staff.email }}</p>
+    <p>Phone: {{ staff.phone }}</p>
+    
+
+    <h3>Professional Details</h3>
+
+    <p>Experience: {{ staff.staff_profile.experience }}</p>
+    <p>Education: {{ staff.staff_profile.education }}</p>
+    <p>Previous Company: {{ staff.staff_profile.company_last_worked }}</p>
+
+    <a href="/staff/dashboard">Back</a>
+</body>
+</html>

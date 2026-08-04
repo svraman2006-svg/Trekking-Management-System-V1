@@ -7,6 +7,15 @@
 </head>
 <body>
     <h1>Trek List</h1>
+    <form method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by name or ID"
+        value="{{ request.args.get('search', '') }}"
+    >
+    <button>Search</button>
+    </form>
     <table border="1">
         <tr>
             <th>Trek Name</th>
@@ -21,6 +30,7 @@
             <th>Staff Id</th>
             <th>Actions</th>
         </tr>
+        {% if treks %}
         {% for trek in treks %}
         <tr>
             <td>{{ trek.name }}</td>
@@ -47,6 +57,11 @@
             </td>
         </tr>
         {% endfor %}
+        {% else %}
+        <tr>
+            <td colspan="11">No treks found.</td>
+        </tr>
+        {% endif %}
     </table>
     <a href="/admin/treks/add">Add New Trek</a>
     <br><br>

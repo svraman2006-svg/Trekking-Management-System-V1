@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Booking</title>
+</head>
+<body>
+    <h1>Booking Details</h1>
+    <form method="GET">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by name or ID"
+        value="{{ request.args.get('search', '') }}"
+    >
+    <button>Search</button>
+    </form>
+    <table border="1">
+        <tr>
+            <th>Booking ID</th>
+            <th>User Name</th>
+            <th>Trek Name</th>
+            <th>Booking Date</th>
+            <th>Number of People</th>
+            <th>Status</th>
+        </tr>
+        {%if bookings %}
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.booking_id }}</td>
+                <td>{{ booking.user.name }}</td>
+                <td>{{ booking.trek.name }}</td>
+                <td>{{ booking.booking_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ booking.number_of_people }}</td>
+                <td>{{ booking.status }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="6">No bookings found.</td>
+            </tr>
+        {% endif %}
+    </table>
+    <a href="/admin/dashboard">Back</a>
+</body>
+</html>

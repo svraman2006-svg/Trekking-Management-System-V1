@@ -39,11 +39,11 @@ class Trek(db.Model):
     end_date = db.Column(db.Date, nullable=False)
     price = db.Column(db.Numeric(10, 2), nullable=False)
     available_slots = db.Column(db.Integer, nullable=False)
-    status = db.Column(db.String(20), default='Pending')# Pending, Open, Full, Completed, Canceled
+    status = db.Column(db.String(20), default='Pending')# Pending, Open, Closed, Started, Completed, Cancelled
     staff_id = db.Column(db.Integer, db.ForeignKey('staff_profiles.staff_id'),nullable=True)
 
     staff_profile = db.relationship('StaffProfile', back_populates='treks')
-    bookings = db.relationship('Booking', back_populates='trek')
+    bookings = db.relationship('Booking', back_populates='trek',cascade="all, delete-orphan")
 
 class Booking(db.Model):
     __tablename__ = 'booking'

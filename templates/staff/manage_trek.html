@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Trek</title>
+</head>
+<body>
+    <h1>Trek Details</h1>
+    {% if trek %}
+    <form method="POST" action="/staff/trek/{{ trek.trek_id }}">
+        <label for="name">Trek Name:</label>
+        <input type="text" id="name" name="name" value="{{ trek.name }}" disabled>
+        <br><br>
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location" value="{{ trek.location }}" disabled>
+        <br><br>
+        
+        <label for="difficulty">Difficulty Level:</label>
+        <select id="difficulty" name="difficulty"  disabled>
+            <option value="Easy" {{ 'selected' if trek and trek.difficulty == 'Easy' else '' }}>Easy</option>
+            <option value="Medium" {{ 'selected' if trek and trek.difficulty == 'Medium' else '' }}>Medium</option>
+            <option value="Hard" {{ 'selected' if trek and trek.difficulty == 'Hard' else '' }}>Hard</option>
+        </select>
+        <br><br>
+        <label for="start_date">Start Date:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ trek.start_date.strftime('%Y-%m-%d') }}" disabled>
+        <br><br>
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ trek.end_date.strftime('%Y-%m-%d') }}" disabled>
+        <br><br>
+        <label for="available_slots">Available Slots:</label>
+        <input type="number" id="available_slots" name="available_slots" value="{{ trek.available_slots }}" min="1" required>
+        <br><br>
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="price" value="{{ trek.price }}" min="1" disabled>
+        <br><br>
+        <label for="status">Status:</label>
+        <select id="status" name="status" required>
+            {% if trek.status == 'Open' %}
+                <option value="Open" selected>Open</option>
+                <option value="Closed">Closed</option>
+
+            {% elif trek.status == 'Closed' %}
+                <option value="Closed" selected>Closed</option>
+                <option value="Started">Started</option>
+
+            {% elif trek.status == 'Started' %}
+                <option value="Started" selected>Started</option>
+                <option value="Completed">Completed</option>
+
+            {% elif trek.status == 'Completed' %}
+                <option value="Completed" selected>Completed</option>
+
+            {% endif %}
+        </select>
+        <br><br>
+        <button type="submit">Update Trek</button>
+        <a href="/staff/dashboard">Back</a>
+    </form>
+    {%else%}
+    <p>Trek Not Found</p>
+    {%endif%}
+</body>
+</html>

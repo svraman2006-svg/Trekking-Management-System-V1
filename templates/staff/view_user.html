@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Participants</title>
+</head>
+<body>
+    <h1>Trekking Participants</h1>
+    <form method="GET">
+        <input 
+        type="text" 
+        name="search"
+        placeholder="Search by name or ID"
+        value="{{ request.args.get('search', '') }}">
+    <button>Search</button> 
+    </form>
+
+    <table border 1>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Trek ID</th>
+            <th>Trek Name</th>
+            <th>Number of People</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+        </tr>
+        {% if participants %}
+        {% for participant in participants %}
+        <tr>
+            <td>{{ participant.user.user_id }}</td>
+            <td>{{ participant.user.name }}</td>
+            <td>{{ participant.user.email }}</td>
+            <td>{{ participant.user.phone }}</td>
+            <td>{{ participant.trek.trek_id }}</td>
+            <td>{{ participant.trek.name }}</td>
+            <td>{{ participant.number_of_people }}</td>
+            <td>{{ participant.booking_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ participant.status }}</td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr>
+            <td colspan="9">No Participants found</td>
+        </tr>
+        {% endif %}
+    </table>
+    <a href="/staff/dashboard">Back</a>
+</body>
+</html>

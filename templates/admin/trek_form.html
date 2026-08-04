@@ -18,6 +18,9 @@
         <select id="status" name="status" required>
             <option value="Pending" {{ 'selected' if trek and trek.status == 'Pending' else '' }}>Pending</option>
             <option value="Open" {{ 'selected' if trek and trek.status == 'Open' else '' }}>Open</option>
+            <option value="Open" {{ 'selected' if trek and trek.status == 'Closed' else '' }}>Closed</option>
+            <option value="Open" {{ 'selected' if trek and trek.status == 'Started' else '' }}>Started</option>
+            <option value="Open" {{ 'selected' if trek and trek.status == 'Completed' else '' }}>Completed</option>
         </select>
         <br><br>
         <label for="difficulty">Difficulty Level:</label>

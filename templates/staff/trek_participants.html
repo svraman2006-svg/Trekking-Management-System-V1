@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trek Participant</title>
+</head>
+<body>
+    <h1>Trek Details</h1>
+    <p><strong>Trek ID : {{ trek.trek_id }}</strong></p>
+    <p><strong>Trek Name : {{ trek.name }}</strong></p>
+    <p><strong>Location : {{ trek.location }}</strong></p>
+    <p><strong>Difficulty : {{ trek.difficulty }}</strong></p>
+    <p><strong>Duration : {{ trek.duration }}</strong></p>
+    <p><strong>Start Date: {{ trek.start_date.strftime('%Y-%m-%d') }}</strong></p>
+    <p><strong>End Date: {{ trek.end_date.strftime('%Y-%m-%d') }}</strong></p>
+    <p><strong>Status : {{trek.status}}</strong></p>
+    <p><strong>Available Slots: {{ trek.available_slots }}</strong></p>
+
+    <h3>Participant list</h3>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Number of People</th>
+            <th>Booking Date</th>
+            <th>Status</th>
+        </tr>
+        {% if participants %}
+        {% for participant in participants %}
+        <tr>
+            <td>{{ participant.user.user_id }}</td>
+            <td>{{ participant.user.name }}</td>
+            <td>{{ participant.user.email }}</td>
+            <td>{{ participant.user.phone }}</td>
+            <td>{{ participant.number_of_people }}</td>
+            <td>{{ participant.booking_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ participant.status }}</td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr>
+            <td colspan="7">No Participants found</td>
+        </tr>
+        {% endif %}
+    </table>
+    <a href="/staff/dashboard">Back</a>
+</body>
+</html>

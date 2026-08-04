@@ -28,7 +28,14 @@ def manage_treks():
         return redirect('/')
     if session.get('role') != 'admin':
         return "Unauthorized access", 403
-    treks = Trek.query.all()
+    search = request.args.get('search','').strip()
+    if search:
+        if search.isdigit():
+            treks = Trek.query.filter(Trek.trek_id == int(search)).all()
+        else:
+            treks = Trek.query.filter(Trek.name.ilike(f"%{search}%")).all()
+    else:
+        treks = Trek.query.all()
     return render_template('admin/manage_trek.html', treks=treks)
 
 @admin_bp.route('/admin/treks/add', methods=['GET', 'POST'])
@@ -149,6 +156,8 @@ def remove_trek(trek_id):
         return "Trek not found.",404
     if trek.status == 'Cancelled':
         return "Trek is already cancelled."
+    if trek.status=="Completed":
+        return "Completed Trek cannot be cancelled."
     for booking in trek.bookings:
         booking.status = "Cancelled"
     trek.status = 'Cancelled'
@@ -297,3 +306,19 @@ def staff_profile(staff_id):
         return "Staff not found.", 404
 
     return render_template('admin/staff_profile.html', staff=staff)
+
+@admin_bp.route("/admin/bookings", methods=["GET"])
+def view_bookings():
+    if 'user_id' not in session:
+        return redirect('/')
+    if session.get('role') != 'admin':
+        return "Unauthorized access", 403
+    search = request.args.get('search', '').strip()
+    if search:
+        if search.isdigit():
+            bookings = Booking.query.filter(Booking.booking_id == int(search)).all()
+        else:
+            bookings = Booking.query.join(User).filter(User.name.ilike(f"%{search}%")).all()
+    else:
+        bookings = Booking.query.all()
+    return render_template('admin/view_booking.html', bookings=bookings)
