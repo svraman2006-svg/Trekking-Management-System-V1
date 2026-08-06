@@ -127,45 +127,45 @@ Relationships are implemented using SQLAlchemy ORM.
 
 # Project Structure
 
-Project/
-    app.py
-    models.py
-    .gitignore
-    controller/
-        admin.py
-        auth.py
-        staff.py
-        user.py
-    static/
-        style.css
-    templates/
-        index.html
-        login.html
-        register.html
-        admin/
-            dashboard.html
-            manage_staff.html
-            manage_trek.html
-            manage_user.html
-            staff_profile.html
-            trek_form.html
-            user_history.html
-            view_booking.html
-        staff/
-            dashboard.html
-            manage_trek.html
-            profile.html
-            trek_participants.html
-            view_user.html
-        user/
-            booking_info.html
-            booking.html
-            browse_trek.html
-            dashboard.html
-            profile.html
-            view_booking.html
-    instance/
-        trekking.db
+- Project/
+    - app.py
+    - models.py
+    - .gitignore
+    - controller/
+        - admin.py
+        - auth.py
+        - staff.py
+        - user.py
+    - static/
+        - style.css
+    - templates/
+        - index.html
+        - login.html
+        - register.html
+        - admin/
+            - dashboard.html
+            - manage_staff.html
+            - manage_trek.html
+            - manage_user.html
+            - staff_profile.html
+            - trek_form.html
+            - user_history.html
+            - view_booking.html
+        - staff/
+            - dashboard.html
+            - manage_trek.html
+            - profile.html
+            - trek_participants.html
+            - view_user.html
+        - user/
+            - booking_info.html
+            - booking.html
+            - browse_trek.html
+            - dashboard.html
+            - profile.html
+            - view_booking.html
+    - instance/
+        - trekking.db
 
 
 ---
@@ -200,11 +200,9 @@ The application performs validation for various user actions, including:
 
 1. Clone the repository.
 
-
 2. Install dependencies.
 
 3. Run the application.
-
 
 4. Open the browser and visit:
 
@@ -218,6 +216,8 @@ http://127.0.0.1:5000/
 
 **24f2001813**
 
-IIT Madras
+ Sai Venkatraman S
+
+ Student of IIT Madras
 
 Modern Application Development 1 (MAD 1)
