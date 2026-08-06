@@ -53,7 +53,7 @@ class Booking(db.Model):
     booking_date = db.Column(db.DateTime, default=datetime.now)
     number_of_people = db.Column(db.Integer, nullable=False)
     total_price = db.Column(db.Numeric(10, 2), nullable=False)
-    status = db.Column(db.String(20), default='Booked')  # Booked, Cancelled
+    status = db.Column(db.String(20), default='Booked')  # Booked,Completed Cancelled
 
     user = db.relationship('User', back_populates='bookings')
     trek = db.relationship('Trek', back_populates='bookings')

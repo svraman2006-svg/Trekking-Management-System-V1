@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Trek</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row min-vh-100">
+
+        <div class="col-md-2 sidebar">
+            <div class="list-group">
+
+                <a href="/user/dashboard"
+                   class="list-group-item list-group-item-action">
+                    Dashboard
+                </a>
+
+                <a href="/user/treks"
+                   class="list-group-item list-group-item-action">
+                    Browse Treks
+                </a>
+
+                <a href="/user/bookings"
+                   class="list-group-item list-group-item-action">
+                    My Bookings
+                </a>
+
+                <a href="/user/profile"
+                   class="list-group-item list-group-item-action">
+                    Profile
+                </a>
+
+                <a href="/logout"
+                   class="list-group-item list-group-item-action text-danger">
+                    Logout
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-md-10 p-4">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Book Trek</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Trek Name:</strong> {{ trek.name }}
+                        </div>
+
+                        <div class="col-md-6">
+                            <strong>Location:</strong> {{ trek.location }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Difficulty:</strong> {{ trek.difficulty }}
+                        </div>
+
+                        <div class="col-md-6">
+                            <strong>Duration:</strong> {{ trek.duration }} Days
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Start Date:</strong>
+                            {{ trek.start_date.strftime("%d %b %Y") }}
+                        </div>
+
+                        <div class="col-md-6">
+                            <strong>End Date:</strong>
+                            {{ trek.end_date.strftime("%d %b %Y") }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Available Slots:</strong>
+                            {{ trek.available_slots }}
+                        </div>
+
+                        <div class="col-md-6">
+                            <strong>Price per Person:</strong>
+                            {{ trek.price }}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <form method="POST" action="/user/booking/trek/{{ trek.trek_id }}">
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Number of People
+                            </label>
+
+                            <input
+                                type="number"
+                                name="number_of_people"
+                                class="form-control"
+                                min="1"
+                                max="{{ trek.available_slots }}"
+                                value="{{ number_of_people if number_of_people is not none else '' }}"
+                                required>
+                        </div>
+
+                        <button
+                            type="submit"
+                            name="action"
+                            value="calculate"
+                            class="btn btn-primary">
+                            Calculate
+                        </button>
+
+                        {% if total_amount is not none %}
+
+                        <div class="alert alert-info mt-4">
+                            <p class="mb-1">
+                                <strong>Number of People:</strong>
+                                {{ number_of_people }}
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Total Amount:</strong>
+                                {{ total_amount }}
+                            </p>
+                        </div>
+                        <button
+                            type="submit"
+                            name="action"
+                            value="confirm"
+                            class="btn btn-success">
+                            Confirm Booking
+                        </button>
+                        {% endif %}
+                        <a href="/user/dashboard" class="btn btn-secondary">
+                            Back
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

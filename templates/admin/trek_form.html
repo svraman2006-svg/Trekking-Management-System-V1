@@ -3,58 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <title>Trek Form</title>
 </head>
 <body>
-    <h1>{{ 'Edit Trek' if trek else 'Add New Trek' }}</h1>
-    <form method="POST" action="{{ form_action }}">
-        <label for="name">Trek Name:</label>
-        <input type="text" id="name" name="name" value="{{ trek.name if trek else '' }}" required>
-        <br><br>
-        <label for="location">Location:</label>
-        <input type="text" id="location" name="location" value="{{ trek.location if trek else '' }}" required>
-        <br><br>
-        <label for="status">Status:</label>
-        <select id="status" name="status" required>
-            <option value="Pending" {{ 'selected' if trek and trek.status == 'Pending' else '' }}>Pending</option>
-            <option value="Open" {{ 'selected' if trek and trek.status == 'Open' else '' }}>Open</option>
-            <option value="Open" {{ 'selected' if trek and trek.status == 'Closed' else '' }}>Closed</option>
-            <option value="Open" {{ 'selected' if trek and trek.status == 'Started' else '' }}>Started</option>
-            <option value="Open" {{ 'selected' if trek and trek.status == 'Completed' else '' }}>Completed</option>
-        </select>
-        <br><br>
-        <label for="difficulty">Difficulty Level:</label>
-        <select id="difficulty" name="difficulty"  required>
-            <option value="Easy" {{ 'selected' if trek and trek.difficulty == 'Easy' else '' }}>Easy</option>
-            <option value="Medium" {{ 'selected' if trek and trek.difficulty == 'Medium' else '' }}>Medium</option>
-            <option value="Hard" {{ 'selected' if trek and trek.difficulty == 'Hard' else '' }}>Hard</option>
-        </select>
-        <br><br>
-        <label for="start_date">Start Date:</label>
-        <input type="date" id="start_date" name="start_date" value="{{ trek.start_date.strftime('%Y-%m-%d') if trek else '' }}" required>
-        <br><br>
-        <label for="end_date">End Date:</label>
-        <input type="date" id="end_date" name="end_date" value="{{ trek.end_date.strftime('%Y-%m-%d') if trek else '' }}" required>
-        <br><br>
-        <label for="available_slots">Available Slots:</label>
-        <input type="number" id="available_slots" name="available_slots" value="{{ trek.available_slots if trek else '' }}" min="1" required>
-        <br><br>
-        <label for="price">Price:</label>
-        <input type="number" id="price" name="price" value="{{ trek.price if trek else '' }}" min="1" required>
-        <br><br>
-        <label for="staff_id">Assign Staff:</label>
-        <select name="staff_id">
-        <option value="">--Unassigned--</option>
-            {% for staff in staffs %}
-                <option value="{{ staff.user_id }}" {{ 'selected' if trek and trek.staff_id == staff.user_id else '' }}>
-                    {{ staff.name }}
-                </option>
-            {% endfor %}
-        </select>
-        <br><br>
-        <button type="submit">{{ 'Update Trek' if trek else 'Add Trek' }}</button>
-        <a href="/admin/treks">Back</a>
-    </form>
-    
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <div class="col-md-2 sidebar">
+                <div class="list-group">
+
+                    <a href="/admin/dashboard"
+                    class="list-group-item list-group-item-action">
+                    Dashboard
+                    </a>
+
+                    <a href="/admin/users"
+                    class="list-group-item list-group-item-action">
+                    Users
+                    </a>
+
+                    <a href="/admin/staffs"
+                    class="list-group-item list-group-item-action">
+                    Staff
+                    </a>
+
+                    <a href="/admin/treks"
+                    class="list-group-item active">
+                    Treks
+                    </a>
+
+                    <a href="/admin/bookings"
+                    class="list-group-item list-group-item-action">
+                    Bookings
+                    </a>
+
+                    <a href="/logout"
+                    class="list-group-item list-group-item-action text-danger">
+                    Logout
+                    </a>
+
+                </div>
+            </div>
+            <div class="col-md-10 p-4">
+                <h1 class="mb-4">{{ 'Edit Trek' if trek else 'Add New Trek' }}</h1>
+                <form method="POST" action="{{ form_action }}">
+                    <div class="mb-3">
+                    <label for="name" class="form-label">Trek Name:</label>
+                    <input type="text" id="name" name="name" value="{{ trek.name if trek else '' }}" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                    <label for="location" class="form-label">Location:</label>
+                    <input type="text" id="location" class="form-control" name="location" value="{{ trek.location if trek else '' }}" required>
+                    </div>
+                
+                    <div class="mb-3">
+                    <label for="status" class="form-label">Status:</label>
+                    <select id="status" name="status"class="form-select" required>
+                        <option value="Pending" {{ 'selected' if trek and trek.status == 'Pending' else '' }}>Pending</option>
+                        <option value="Open" {{ 'selected' if trek and trek.status == 'Open' else '' }}>Open</option>
+                        <option value="Closed" {{ 'selected' if trek and trek.status == 'Closed' else '' }}>Closed</option>
+                        <option value="Started" {{ 'selected' if trek and trek.status == 'Started' else '' }}>Started</option>
+                        <option value="Completed" {{ 'selected' if trek and trek.status == 'Completed' else '' }}>Completed</option>
+                    </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                    <label for="difficulty" class="form-label">Difficulty Level:</label>
+                    <select id="difficulty" name="difficulty" class="form-select" required>
+                        <option value="Easy" {{ 'selected' if trek and trek.difficulty == 'Easy' else '' }}>Easy</option>
+                        <option value="Medium" {{ 'selected' if trek and trek.difficulty == 'Medium' else '' }}>Medium</option>
+                        <option value="Hard" {{ 'selected' if trek and trek.difficulty == 'Hard' else '' }}>Hard</option>
+                    </select>
+                    </div>
+                
+                    <div class="mb-3">
+                    <label for="start_date" class="form-label">Start Date:</label>
+                    <input type="date" id="start_date" class="form-control" name="start_date" value="{{ trek.start_date.strftime('%Y-%m-%d') if trek else '' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                    <label for="end_date" class="form-label">End Date:</label>
+                    <input type="date" id="end_date" class="form-control" name="end_date" value="{{ trek.end_date.strftime('%Y-%m-%d') if trek else '' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                    <label for="available_slots" class="form-label">Available Slots:</label>
+                    <input type="number" id="available_slots" class="form-control" name="available_slots" value="{{ trek.available_slots if trek else '' }}" min="0" required>
+                    </div>
+                
+                    <div class="mb-3">
+                    <label for="price" class="form-label">Price:</label>
+                    <input type="number" id="price" class="form-control" name="price" value="{{ trek.price if trek else '' }}" min="1" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                    <label for="staff_id" class="form-label">Assign Staff:</label>
+                    <select name="staff_id" class="form-select">
+                    <option value="">--Unassigned--</option>
+                        {% for staff in staffs %}
+                            <option value="{{ staff.user_id }}" {{ 'selected' if trek and trek.staff_id == staff.user_id else '' }}>
+                                {{ staff.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">{{ 'Update Trek' if trek else 'Add Trek' }}</button>
+                    <a href="/admin/treks" class="btn btn-secondary">Back</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

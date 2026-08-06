@@ -3,45 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <title>User History</title>
 </head>
 <body>
-    <h1>User History</h1>
-    {% if user %}
-    <p><strong>Name:</strong> {{ user.name }}</p>
-    <p><strong>Email:</strong> {{ user.email }}</p>
-    <p><strong>Phone:</strong> {{ user.phone }}</p>
-    <p><strong>Account Status:</strong> {{ user.account_status }}</p>
-    <p><strong>Approval Status:</strong> {{ user.approval_status }}</p>
-    {% else %}
-    <p>User not found.</p>
-    {% endif %}
-    <h2>Booking History</h2>
-    {% if user.bookings %}
-    <table border="1">
-        <tr>
-            <th>Booking ID</th>
-            <th>Trek Name</th>
-            <th>Booking Date</th>
-            <th>Number of People</th>
-            <th>Total Amount</th>
-            <th>Status</th>
-        </tr>
-        {% for booking in user.bookings %}
-        <tr>
-            <td>{{ booking.booking_id }}</td>
-            <td>{{ booking.trek.name }}</td>
-            <td>{{ booking.booking_date.strftime('%Y-%m-%d') }}</td>
-            <td>{{ booking.number_of_people }}</td>
-            <td>{{ booking.total_amount }}</td>
-            <td>{{ booking.status }}</td>
-        </tr>
-        {% endfor %}
-    </table>
-    {% else %}
-    <p>Bookings not found.</p>
-    {% endif %}
-    <br><br>
-    <a href="/admin/users">Back to Users</a>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <div class="col-md-2 sidebar">
+                <div class="list-group">
+
+                    <a href="/admin/dashboard"
+                    class="list-group-item list-group-item-action" >
+                    Dashboard
+                    </a>
+
+                    <a href="/admin/users"
+                    class="list-group-item active">
+                    Users
+                    </a>
+
+                    <a href="/admin/staffs"
+                    class="list-group-item list-group-item-action">
+                    Staff
+                    </a>
+
+                    <a href="/admin/treks"
+                    class="list-group-item list-group-item-action">
+                    Treks
+                    </a>
+
+                    <a href="/admin/bookings"
+                    class="list-group-item list-group-item-action">
+                    Bookings
+                    </a>
+
+                    <a href="/logout"
+                    class="list-group-item list-group-item-action text-danger">
+                    Logout
+                    </a>
+
+                </div>
+            </div>
+            <div class="col-md-10 p-4">
+                {% if user %}
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4>User Details</h4>
+                        </div>
+
+                        <div class="card-body">
+
+                            <p><strong>Name:</strong> {{ user.name }}</p>
+                            <p><strong>Email:</strong> {{ user.email }}</p>
+                            <p><strong>Phone:</strong> {{ user.phone }}</p>
+
+                            <p>
+                                <strong>Account Status:</strong>
+
+                                {% if user.account_status == "Active" %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-danger">
+                                        {{ user.account_status }}
+                                    </span>
+                                {% endif %}
+                            </p>
+
+                            <p>
+                                <strong>Approval Status:</strong>
+
+                                {% if user.approval_status == "Approved" %}
+                                    <span class="badge bg-success">Approved</span>
+                                {% elif user.approval_status == "Pending" %}
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% endif %}
+                            </p>
+
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger">User not found.</div>
+                {% endif %}
+                <h2 class="mb-4">Booking History</h2>
+                {% if user.bookings %}
+                <table class="table table-bordered table-hover">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Trek Name</th>
+                        <th>Booking Date</th>
+                        <th>Number of People</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for booking in user.bookings %}
+                    <tr>
+                        <td>{{ booking.booking_id }}</td>
+                        <td>{{ booking.trek.name }}</td>
+                        <td>{{ booking.booking_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ booking.number_of_people }}</td>
+                        <td>{{ booking.total_price }}</td>
+                        <td>{{ booking.status }}</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                    <p>Bookings not found.</p>
+                {% endif %}
+                
+                <a href="/admin/users" class="btn btn-secondary btn-sm">Back to Users</a>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -3,38 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
+    <title>Registration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <h1>Register</h1>
-    <form method="POST" action="/register/{{ role }}">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required>
-        <br>
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required>
-        <br>
-        <label for="phone">Phone:</label>
-        <input type="tel" id="phone" name="phone" required>
-        <br>
-        {%if role == 'staff'%}
-            <label for="experience">Experience:</label>
-            <input type="number" id="experience" name="experience" required>
-            <br>
-            <label for="company_last_worked">Company Last Worked For:</label>
-            <input type="text" id="company_last_worked" name="company_last_worked" required>
-            <br>
-            <label for="education">Education:</label>
-            <input type="text" id="education" name="education" required>
-            <br>
-        {%endif%}
-        <label for="passwd">Password:</label>
-        <input type="password" id="passwd" name="passwd" required>
-        <br>
-        <label for="repasswd">Re-enter Password:</label>
-        <input type="password" id="repasswd" name="repasswd" required>
-        <br>
-        <button type="submit" id="register-btn">Register</button>
-    </form>
+
+<div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>{{ role.title() }} Registration</h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/register/{{ role }}">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="name"
+                                name="name"
+                                minlength="3"
+                                maxlength="50"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="phone"
+                                name="phone"
+                                minlength="10"
+                                maxlength="10"
+                                required>
+                        </div>
+                        {% if role == 'staff' %}
+                        <div class="mb-3">
+                            <label for="experience" class="form-label">Experience (Years)</label>
+                            <input
+                                type="number"
+                                class="form-control"
+                                id="experience"
+                                name="experience"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="company_last_worked" class="form-label">Company Last Worked</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="company_last_worked"
+                                name="company_last_worked"
+                                maxlength="50"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="education" class="form-label">Education</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="education"
+                                name="education"
+                                maxlength="50"
+                                required>
+                        </div>
+                        {% endif %}
+                        <div class="mb-3">
+                            <label for="passwd" class="form-label">Password</label>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="passwd"
+                                name="passwd"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="repasswd" class="form-label">Confirm Password</label>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="repasswd"
+                                name="repasswd"
+                                required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">
+                                Register
+                            </button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        Already have an account? 
+                        <a href="/login/{{ role }}">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

@@ -14,12 +14,14 @@ def admin_dashboard():
     total_staff = StaffProfile.query.count()
     total_bookings = Booking.query.count()
     total_treks = Trek.query.count()
+    recent_treks = Trek.query.order_by(Trek.trek_id.desc()).limit(5).all()
     return render_template('admin/dashboard.html', 
                            session=session, 
                            total_users=total_users, 
                            total_staff=total_staff, 
                            total_bookings=total_bookings, 
-                           total_treks=total_treks
+                           total_treks=total_treks,
+                           recent_treks=recent_treks
                     )
 
 @admin_bp.route('/admin/treks')
@@ -112,13 +114,13 @@ def edit_trek(trek_id):
         trek.location = request.form['location']
         trek.difficulty = request.form['difficulty']
         trek.price = float(request.form['price'])
-        trek.status = request.form['status']
+        status = request.form['status']
         trek.start_date = datetime.strptime(request.form['start_date'], "%Y-%m-%d").date()
         trek.end_date = datetime.strptime(request.form['end_date'], "%Y-%m-%d").date()
         trek.available_slots = int(request.form['available_slots'])
         if trek.start_date > trek.end_date:
             return "Start date cannot be after end date. Please try again."
-        if trek.available_slots <= 0:
+        if trek.available_slots < 0:
             return "Available slots must be a positive number. Please try again."
         if trek.price < 0:
             return "Price cannot be negative."
@@ -132,6 +134,17 @@ def edit_trek(trek_id):
             trek.staff_id = staff.user_id
         else:
             trek.staff_id = None
+        if status != "Pending" and trek.staff_id is None:
+            return "A trek cannot be marked Open unless a staff member is assigned."
+
+        trek.status = status
+        if trek.status == "Completed":
+            Booking.query.filter_by(
+                trek_id=trek.trek_id,
+                status="Booked"
+            ).update({"status": "Completed"})
+        if trek.status == "Open" and trek.available_slots == 0:
+            return "Open treks cannot have zero slots."
 
         existing_trek = Trek.query.filter(Trek.name == trek.name,
                                           Trek.start_date == trek.start_date,
@@ -215,10 +228,13 @@ def user_history(user_id):
         return redirect('/')
     if session.get('role') != 'admin':
         return "Unauthorized access", 403
-
+    if user_id==session['user_id']:
+        return "Invalid Access",403
     user = db.session.get(User, user_id)
     if not user:
         return "User not found.", 404
+    if user.role!="user":
+        return "Invalid Access",403
 
     return render_template('admin/user_history.html',user=user)
 

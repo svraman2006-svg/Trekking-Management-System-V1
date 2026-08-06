@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, request
+from flask import Flask, render_template
 from models import db, User
 from controller.admin import admin_bp
 from controller.auth import auth_bp

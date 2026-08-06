@@ -4,14 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trekking Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
-    <h1>Select Your Role</h1>
-    <form action="/login" method="post">
-        <label for="role">Role:</label>
-        <button type="submit" name="role" value="admin">Admin</button>
-        <button type="submit" name="role" value="staff">Staff</button>
-        <button type="submit" name="role" value="user">User</button>
-    </form>
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow">
+                    <div class="card-header text-center bg-primary text-white">
+                        <h3 class="mb-0">Trekking Management System</h3>
+                    </div>
+                    <div class="card-body text-center">
+                        <h4 class="mb-4">Select Your Role</h4>
+                        <form action="/login" method="POST">
+                            <div class="d-grid gap-3">
+                                <button type="submit"
+                                        name="role"
+                                        value="admin"
+                                        class="btn btn-danger btn-lg">
+                                Admin
+                                </button>
+                                <button type="submit"
+                                        name="role"
+                                        value="staff"
+                                        class="btn btn-warning btn-lg">
+                                Staff
+                                </button>
+
+                                <button type="submit"
+                                        name="role"
+                                        value="user"
+                                        class="btn btn-success btn-lg">
+                                User
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

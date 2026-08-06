@@ -4,62 +4,152 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Trek</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Trek Details</h1>
-    {% if trek %}
-    <form method="POST" action="/staff/trek/{{ trek.trek_id }}">
-        <label for="name">Trek Name:</label>
-        <input type="text" id="name" name="name" value="{{ trek.name }}" disabled>
-        <br><br>
-        <label for="location">Location:</label>
-        <input type="text" id="location" name="location" value="{{ trek.location }}" disabled>
-        <br><br>
-        
-        <label for="difficulty">Difficulty Level:</label>
-        <select id="difficulty" name="difficulty"  disabled>
-            <option value="Easy" {{ 'selected' if trek and trek.difficulty == 'Easy' else '' }}>Easy</option>
-            <option value="Medium" {{ 'selected' if trek and trek.difficulty == 'Medium' else '' }}>Medium</option>
-            <option value="Hard" {{ 'selected' if trek and trek.difficulty == 'Hard' else '' }}>Hard</option>
-        </select>
-        <br><br>
-        <label for="start_date">Start Date:</label>
-        <input type="date" id="start_date" name="start_date" value="{{ trek.start_date.strftime('%Y-%m-%d') }}" disabled>
-        <br><br>
-        <label for="end_date">End Date:</label>
-        <input type="date" id="end_date" name="end_date" value="{{ trek.end_date.strftime('%Y-%m-%d') }}" disabled>
-        <br><br>
-        <label for="available_slots">Available Slots:</label>
-        <input type="number" id="available_slots" name="available_slots" value="{{ trek.available_slots }}" min="1" required>
-        <br><br>
-        <label for="price">Price:</label>
-        <input type="number" id="price" name="price" value="{{ trek.price }}" min="1" disabled>
-        <br><br>
-        <label for="status">Status:</label>
-        <select id="status" name="status" required>
-            {% if trek.status == 'Open' %}
-                <option value="Open" selected>Open</option>
-                <option value="Closed">Closed</option>
 
-            {% elif trek.status == 'Closed' %}
-                <option value="Closed" selected>Closed</option>
-                <option value="Started">Started</option>
+<div class="container-fluid">
+    <div class="row min-vh-100">
 
-            {% elif trek.status == 'Started' %}
-                <option value="Started" selected>Started</option>
-                <option value="Completed">Completed</option>
+        <div class="col-md-2 sidebar">
+            <div class="list-group">
 
-            {% elif trek.status == 'Completed' %}
-                <option value="Completed" selected>Completed</option>
+                <a href="/staff/dashboard" class="list-group-item list-group-item-action">
+                    Dashboard
+                </a>
 
+                <a href="/staff/users" class="list-group-item list-group-item-action">
+                    Participants
+                </a>
+
+                <a href="/staff/profile" class="list-group-item list-group-item-action">
+                    Edit Profile
+                </a>
+
+                <a href="/logout" class="list-group-item list-group-item-action text-danger">
+                    Logout
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-md-10 p-4">
+            <h2 class="mb-4">Manage Trek</h2>
+            {% if trek %}
+            <form method="POST" action="/staff/trek/{{ trek.trek_id }}">
+                <div class="mb-3">
+                    <label class="form-label">Trek Name</label>
+                    <input type="text" class="form-control"
+                           name="name"
+                           value="{{ trek.name }}" disabled>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Location</label>
+                    <input type="text" class="form-control"
+                           name="location"
+                           value="{{ trek.location }}" disabled>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Difficulty</label>
+                    <select class="form-select" name="difficulty" disabled>
+
+                        <option value="Easy"
+                        {{ 'selected' if trek.difficulty == 'Easy' else '' }}>
+                            Easy
+                        </option>
+
+                        <option value="Medium"
+                        {{ 'selected' if trek.difficulty == 'Medium' else '' }}>
+                            Medium
+                        </option>
+
+                        <option value="Hard"
+                        {{ 'selected' if trek.difficulty == 'Hard' else '' }}>
+                            Hard
+                        </option>
+
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Start Date</label>
+                    <input type="date"
+                           class="form-control"
+                           value="{{ trek.start_date.strftime('%Y-%m-%d') }}"
+                           disabled>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">End Date</label>
+                    <input type="date"
+                           class="form-control"
+                           value="{{ trek.end_date.strftime('%Y-%m-%d') }}"
+                           disabled>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Available Slots</label>
+                    <input type="number"
+                           class="form-control"
+                           name="available_slots"
+                           value="{{ trek.available_slots }}"
+                           min="1"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input type="number"
+                           class="form-control"
+                           value="{{ trek.price }}"
+                           disabled>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Status</label>
+
+                    <select class="form-select" name="status" required>
+
+                        {% if trek.status == 'Open' %}
+
+                            <option value="Open" selected>Open</option>
+                            <option value="Closed">Closed</option>
+
+                        {% elif trek.status == 'Closed' %}
+
+                            <option value="Closed" selected>Closed</option>
+                            <option value="Started">Started</option>
+
+                        {% elif trek.status == 'Started' %}
+
+                            <option value="Started" selected>Started</option>
+                            <option value="Completed">Completed</option>
+
+                        {% elif trek.status == 'Completed' %}
+                            <option value="Completed" selected>Completed</option>
+                        {% endif %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">
+                    Update Trek
+                </button>
+                <a href="/staff/dashboard" class="btn btn-secondary">
+                    Back
+                </a>
+            </form>
+            {% else %}
+            <div class="alert alert-danger">
+                Trek Not Found
+            </div>
             {% endif %}
-        </select>
-        <br><br>
-        <button type="submit">Update Trek</button>
-        <a href="/staff/dashboard">Back</a>
-    </form>
-    {%else%}
-    <p>Trek Not Found</p>
-    {%endif%}
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

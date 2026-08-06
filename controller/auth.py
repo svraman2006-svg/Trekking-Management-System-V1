@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template,Blueprint,session,request
+from flask import redirect, render_template, Blueprint, session, request
 from models import db, User, StaffProfile
 
 auth_bp = Blueprint('auth', __name__)
@@ -21,9 +21,9 @@ def login(role):
         if user.role != role:
             return f"Invalid role for this user."
         if user.account_status == 'Blacklisted':
-            return "Your account has been blacklisted. Please contact support."
+            return "Your account has been blacklisted. Please contact support.",403
         if user.role == 'staff' and user.approval_status != 'Approved':
-            return "Your staff account is not approved yet. Please wait for approval."
+            return "Your staff account is not approved yet. Please wait for approval.",403
         session['user_id'] = user.user_id
         session['role'] = user.role
         session['name'] = user.name
@@ -45,6 +45,10 @@ def register(role):
 
         if passwd != repasswd:
             return "Passwords do not match. Please try again."
+        if len(phone) != 10 or not phone.isdigit():
+            return "Invalid phone number.", 400
+        if len(name)<3:
+            return "Name must contain atleast 3 characters",400
 
         user = User.query.filter_by(email=email).first()
         if user:
@@ -53,6 +57,12 @@ def register(role):
             education = request.form['education']
             experience = request.form['experience']
             company_last_worked = request.form['company_last_worked']
+            if experience < 0:
+                return "Experience cannot be negative.", 400
+            if not education:
+                return "Education is required.", 400
+            if not company_last_worked:
+                return "Previous company is required.", 400
             new_staff = User(name=name, 
                              email=email, 
                              phone=phone, 
