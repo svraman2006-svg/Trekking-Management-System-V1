@@ -8,15 +8,15 @@ def staff_dashboard():
     if 'user_id' not in session:
         return redirect('/')
     if session.get('role') != 'staff':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
     
-    staff = User.query.get(session['user_id'])
+    staff = User.query.get_or_404(session['user_id'])
 
     if staff.approval_status != "Approved":
-        return "Your account is not approved yet",403
+        return render_template('login.html',role=session['role'],error="Your account is not approved yet"),403
 
     if staff.account_status != "Active":
-        return "Account is Blacklisted",403
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
     
     treks=Trek.query.filter_by(staff_id=session['user_id']).all()
     total_participants=sum(
@@ -32,30 +32,39 @@ def manage_trek(trek_id):
     if 'user_id' not in session:
         return redirect('/')
     if session.get('role') != 'staff':
-        return "Unauthorized access", 403
-    staff=User.query.get(session['user_id'])
+        return render_template("error.html"), 403
+    staff=User.query.get_or_404(session['user_id'])
     if staff.approval_status != "Approved":
-        return "your account is not approved",403
+        return render_template('login.html',role=session['role'],error="Your account is not approved yet"),403
     if staff.account_status != "Active":
-        return "Your account is not active ",403
-
-    trek=Trek.query.get(trek_id)
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
+    treks=Trek.query.filter_by(staff_id=session['user_id']).all()
+    total_participants=sum(
+        booking.number_of_people
+        for trek in treks
+        for booking in trek.bookings
+        if booking.status != "Cancelled"
+    )
+    trek=Trek.query.get_or_404(trek_id)
 
     if not trek:
-        return "trek Not Found",404
+        return render_template('staff/dashboard.html',session=session, treks=treks, total_participants=total_participants,error="Trek Not Found"),404
     if trek.staff_id !=session['user_id']:
-        return "Unauthorized access",403
+        return render_template("error.html"), 403
 
     if trek.status in ["Cancelled","Completed"]:
-        return f"{trek.status} trek cannot be edited.", 403
+        return render_template("staff/manage_trek.html", trek=trek, error=f"{trek.status} trek cannot be edited."), 403
 
     if request.method=='POST':
-        available_slots=int(request.form['available_slots'])
+        try:
+            available_slots=int(request.form['available_slots'])
+        except ValueError:
+            return render_template("staff/manage_trek.html", trek=trek, error="Invalid Value for slots"),400
         status=request.form['status']
         if available_slots<0:
-            return "Available cannot be negative.",400
-        if trek.status == "Open" and trek.available_slots == 0:
-            return "Open treks cannot have zero slots.",400
+            return render_template("staff/manage_trek.html", trek=trek, error="Available slots cannot be negative."),400
+        if status == "Open" and available_slots == 0:
+            return render_template("staff/manage_trek.html", trek=trek, error="Open treks cannot have zero slots."),400
         trek.available_slots=available_slots
         trek.status=status
         if trek.status == "Completed":
@@ -69,7 +78,12 @@ def view_users():
     if 'user_id' not in session:
             return redirect('/')
     if session.get('role') != 'staff':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
+    staff=User.query.get_or_404(session['user_id'])
+    if staff.approval_status != "Approved":
+        return render_template('login.html',role=session['role'],error="Your account is not approved yet"),403
+    if staff.account_status != "Active":
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
 
     query=(Booking.query.join(Trek).join(User).filter(Trek.staff_id==session['user_id']))
     search=request.args.get('search',"").strip()
@@ -88,12 +102,17 @@ def trek_participants(trek_id):
         return redirect('/')
 
     if session.get('role') != 'staff':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
+    staff=User.query.get_or_404(session['user_id'])
+    if staff.approval_status != "Approved":
+        return render_template('login.html',role=session['role'],error="Your account is not approved yet"),403
+    if staff.account_status != "Active":
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
 
     trek = Trek.query.get_or_404(trek_id)
 
     if trek.staff_id != session['user_id']:
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403 
 
     search = request.args.get('search', '').strip()
 
@@ -115,37 +134,44 @@ def profile():
             return redirect('/')
     
     if session.get('role') != 'staff':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
 
     staff=User.query.get_or_404(session['user_id'])
+    if staff.approval_status != "Approved":
+        return render_template('login.html',role=session['role'],error="Your account is not approved yet"),403
+    if staff.account_status != "Active":
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
 
     if request.method=='POST':
         name=request.form['name'].strip()
         email=request.form['email'].strip()
         phone=request.form['phone'].strip()
-        experience=int(request.form['experience'])
+        try:
+            experience=int(request.form['experience'])
+        except ValueError:
+            return render_template("staff/profile.html",staff=staff,error="Invalid Value for experience"), 400
         education=request.form['education'].strip()
         company_last_worked=request.form['company_last_worked'].strip()
 
         if len(name)<3:
-            return "Name must contain atleast 3 characters",400
+            return render_template("staff/profile.html",staff=staff,error="Name must contain atleast 3 characters"), 400
 
         if not email:
-            return "Email is required",400
+            return render_template("staff/profile.html",staff=staff,error="Email is required"), 400
         existing = User.query.filter(User.email == email,User.user_id != session["user_id"]).first()
 
         if existing:
-            return "Email already exists.", 400   
+            return render_template("staff/profile.html",staff=staff,error="Email already exists."), 400
 
         if not phone.isdigit() or len(phone) != 10:
-            return "Invalid phone number.", 400
+            return render_template("staff/profile.html",staff=staff,error="Invalid phone number."), 400
         
         if experience < 0:
-            return "Experience cannot be negative.", 400
+            return render_template("staff/profile.html",staff=staff,error="Experience cannot be negative."), 400
         if not education:
-            return "Education is required.", 400
+            return render_template("staff/profile.html",staff=staff,error="Education is required."), 400
         if not company_last_worked:
-            return "Previous company is required.", 400
+            return render_template("staff/profile.html",staff=staff,error="Previous company is required."), 400
 
         staff.name=name
         session["name"] = name

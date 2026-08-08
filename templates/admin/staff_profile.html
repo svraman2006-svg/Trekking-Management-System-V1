@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
     <title>Staff Profile</title>
 </head>
 <body>
@@ -46,6 +47,11 @@
                 </div>
             </div>
             <div class="col-md-10 p-4">
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error }}
+                </div>
+                {% else %}
                 <div class="card mb-4">
                     <div class="card-header">
                         <h4>Staff Details</h4>
@@ -80,7 +86,7 @@
                         <p><strong>Experience:</strong> {{ staff.staff_profile.experience }}</p>
                         <p><strong>Education:</strong> {{ staff.staff_profile.education }}</p>
                         <p><strong>Company:</strong> {{ staff.staff_profile.company_last_worked }}</p>
-
+                        <p><strong>Registered at:</strong> {{ staff.registered_at.strftime('%d %b %Y %I:%M %p') }}</p>
                     </div>
                 </div>
 
@@ -112,8 +118,8 @@
                         <td>
                             {% if trek.status == 'Open' %}
                                 <span class="badge bg-success">Open</span>
-                            {% elif trek.status == 'Full' %}
-                                <span class="badge bg-danger">Full</span>
+                            {% elif trek.status == 'Closed' %}
+                                <span class="badge bg-danger">Closed</span>
                             {% else %}
                                 <span class="badge bg-secondary">{{ trek.status }}</span>
                             {% endif %}
@@ -127,9 +133,10 @@
                 {% endif %} 
                 <br>
                 <a href="/admin/staffs" class="btn btn-secondary mt-3">Back to Staffs</a>
+            {% endif %}  
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    
 </body>
 </html>

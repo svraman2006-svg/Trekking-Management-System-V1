@@ -4,6 +4,7 @@ from controller.admin import admin_bp
 from controller.auth import auth_bp
 from controller.staff import staff_bp
 from controller.user import user_bp
+from werkzeug.security import generate_password_hash
 
 app = Flask(__name__)
 
@@ -22,7 +23,7 @@ def create_admin():
     admin=User.query.filter_by(role='admin').first()
     if not admin:
         admin = User(name='Admin', 
-                     passwd='admin123', 
+                     passwd=generate_password_hash('admin123'), 
                      phone='9087654321', 
                      email='admin@trekking.com', 
                      approval_status='Approved', 

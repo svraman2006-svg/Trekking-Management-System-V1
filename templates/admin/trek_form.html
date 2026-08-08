@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
     <title>Trek Form</title>
 </head>
 <body>
@@ -46,6 +47,11 @@
                 </div>
             </div>
             <div class="col-md-10 p-4">
+                {% if error %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error }}
+                </div>
+                {% endif %}
                 <h1 class="mb-4">{{ 'Edit Trek' if trek else 'Add New Trek' }}</h1>
                 <form method="POST" action="{{ form_action }}">
                     <div class="mb-3">
@@ -63,9 +69,11 @@
                     <select id="status" name="status"class="form-select" required>
                         <option value="Pending" {{ 'selected' if trek and trek.status == 'Pending' else '' }}>Pending</option>
                         <option value="Open" {{ 'selected' if trek and trek.status == 'Open' else '' }}>Open</option>
-                        <option value="Closed" {{ 'selected' if trek and trek.status == 'Closed' else '' }}>Closed</option>
-                        <option value="Started" {{ 'selected' if trek and trek.status == 'Started' else '' }}>Started</option>
-                        <option value="Completed" {{ 'selected' if trek and trek.status == 'Completed' else '' }}>Completed</option>
+                        {% if trek %}
+                        <option value="Closed" {{ 'selected' if trek.status == 'Closed' else '' }}>Closed</option>
+                        <option value="Started" {{ 'selected' if trek.status == 'Started' else '' }}>Started</option>
+                        <option value="Completed" {{ 'selected' if trek.status == 'Completed' else '' }}>Completed</option>
+                        {% endif %}
                     </select>
                     </div>
                     
@@ -116,6 +124,6 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    
 </body>
 </html>

@@ -1,5 +1,6 @@
 from flask import redirect, render_template, request, Blueprint,session
 from models import db, User, Trek, Booking
+from datetime import date
 
 user_bp = Blueprint('user', __name__)
 
@@ -8,7 +9,10 @@ def user_dashboard():
     if 'user_id' not in session:
         return redirect('/')
     if session.get('role') != 'user':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
+    user = User.query.get_or_404(session['user_id'])
+    if user.account_status != "Active":
+            return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
     booking_ids = db.session.query(Booking.trek_id).filter(
     Booking.user_id == session['user_id'],
     Booking.status == "Booked"
@@ -27,30 +31,43 @@ def booking(trek_id):
     if 'user_id' not in session:
         return redirect('/')
     if session.get('role') != 'user':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
+    user = User.query.get_or_404(session['user_id'])
+    if user.account_status != "Active":
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
+    booking_ids=db.session.query(Booking.trek_id).filter(Booking.user_id==session['user_id'],Booking.status=='Booked')
+    treks=Trek.query.filter(Trek.status=='Open',Trek.available_slots>0,~Trek.trek_id.in_(booking_ids)).all()
 
     trek=Trek.query.get_or_404(trek_id)
     if trek.status != "Open":
-        return "Trek is not available for booking"
+        return render_template("user/browse_trek.html",treks=treks,error="Trek is not available for booking"),400
     if trek.available_slots<=0:
-        return "Slots for the trek is over"
-
+        return render_template("user/browse_trek.html",treks=treks,error="Slots for the trek is over"),400
+    if trek.start_date <= date.today():
+        return render_template("user/browse_trek.html",treks=treks,error="This trek is no longer available for booking."), 400
     if request.method=="POST":
         action=request.form.get("action")
-        nop=int(request.form.get("number_of_people"))
+        try:
+            nop=int(request.form.get("number_of_people"))
+        except ValueError:
+            return render_template("user/booking.html",trek=trek,error="Invalid Value for number of people"),400
         if action=="calculate":
-            if nop is None or nop<=0:
-                return "Invalid Number of people"
+            if nop<=0:
+                return render_template("user/booking.html",trek=trek,error="Invalid Number of people"),400
             if nop > trek.available_slots:
-                return "The number of people exceeds the number of slots available"
+                return render_template("user/booking.html",trek=trek,error="The number of people exceeds the number of slots available"),400
             total_amount=nop*trek.price
             return render_template("user/booking.html",trek=trek,total_amount=total_amount,number_of_people=nop)
         elif action=="confirm":
+            if nop<=0:
+                return render_template("user/booking.html",trek=trek,error="Invalid Number of people"),400
+            if nop > trek.available_slots:
+                return render_template("user/booking.html",trek=trek,error="The number of people exceeds the number of slots available"),400
             existing = Booking.query.filter_by(user_id=session['user_id'],trek_id=trek_id,status="Booked").first()
             if existing:
-                return "You have already booked this trek."
+                return render_template("user/booking.html",trek=trek,error="You have already booked this trek."),400
             if nop > trek.available_slots:
-                return "The number of people exceeds the number of slots available"
+                return render_template("user/booking.html",trek=trek,error="The number of people exceeds the number of slots available"),400
             total_amount=nop*trek.price
             new_booking=Booking(user_id=session['user_id'],trek_id=trek_id,number_of_people=nop,total_price=total_amount)
             trek.available_slots-=nop
@@ -66,8 +83,10 @@ def view_booking():
     if 'user_id' not in session:
         return redirect('/')
     if session.get('role') != 'user':
-        return "Unauthorized access", 403
-
+        return render_template("error.html"), 403
+    user = User.query.get_or_404(session['user_id'])
+    if user.account_status != "Active":
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
     search=request.args.get('search','').strip()
     if search:
         if search.isdigit():
@@ -84,11 +103,14 @@ def booking_info(booking_id):
     if 'user_id' not in session:
         return redirect('/')
     if session.get('role') != 'user':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
+    user = User.query.get_or_404(session['user_id'])
+    if user.account_status != "Active":
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
     
     booking=Booking.query.filter_by(booking_id=booking_id,user_id=session['user_id']).first()
     if booking is None:
-        return "Booking Not found",404
+        return render_template("user/booking_info.html",booking=booking,error="Booking Not found"),404
     
     return render_template("user/booking_info.html",booking=booking)
     
@@ -97,7 +119,11 @@ def browse_trek():
     if 'user_id' not in session:
         return redirect('/')
     if session.get('role') != 'user':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
+    user = User.query.get_or_404(session['user_id'])
+    if user.account_status != "Active":
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
+    
     search=request.args.get('search','').strip()
 
     booking_ids=db.session.query(Booking.trek_id).filter(Booking.user_id==session['user_id'],Booking.status=='Booked')
@@ -113,28 +139,30 @@ def profile():
     if 'user_id' not in session:
         return redirect('/')
     if session.get('role') != 'user':
-        return "Unauthorized access", 403
+        return render_template("error.html"), 403
     user=db.session.get(User,session['user_id'])
 
     if not user:
-        return "User not found.", 404
+        return render_template('login.html',role=session['role'],error="User not found."),404
+    if user.account_status != "Active":
+        return render_template('login.html',role=session['role'],error="Account is Blacklisted"),403
     
     if request.method=="POST":
         name=request.form['name'].strip()
         email=request.form['email'].strip()
         phone=request.form['phone'].strip()
         if not name:
-            return "Name cannot be empty.", 400
+            return render_template("user/profile.html",user=user,error="Name cannot be empty."), 400
         if len(name) < 3:
-            return "Name must contain atleast 3 characters.", 400
+            return render_template("user/profile.html",user=user,error="Name must contain atleast 3 characters."), 400
         if not email:
-            return "Email is required.", 400
+            return render_template("user/profile.html",user=user,error="Email is required."), 400
         if not phone.isdigit() or len(phone) != 10:
-            return "Invalid phone number.", 400
+            return render_template("user/profile.html",user=user,error="Invalid phone number."), 400
         existing=User.query.filter(User.email==email,User.user_id!=session['user_id']).first()
 
         if existing:
-            return "Email Already exists.",400
+            return render_template("user/profile.html",user=user,error="Email Already exists."), 400
 
         user.name=name
         session["name"] = name

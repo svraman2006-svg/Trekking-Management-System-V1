@@ -15,8 +15,8 @@ class User(db.Model):
     account_status = db.Column(db.String(20),default='Active')  # Active, Blacklisted
     registered_at = db.Column(db.DateTime, default=datetime.now)
 
-    staff_profile = db.relationship('StaffProfile', back_populates='user', uselist=False,cascade="all, delete-orphan")
-    bookings = db.relationship('Booking', back_populates='user',cascade="all, delete-orphan")
+    staff_profile = db.relationship('StaffProfile', back_populates='user', uselist=False)
+    bookings = db.relationship('Booking', back_populates='user')
 
 class StaffProfile(db.Model):
     __tablename__ = 'staff_profiles'
@@ -26,7 +26,7 @@ class StaffProfile(db.Model):
     company_last_worked= db.Column(db.String(100))
 
     user = db.relationship('User', back_populates='staff_profile')
-    treks = db.relationship('Trek', back_populates='staff_profile',cascade="all, delete-orphan")
+    treks = db.relationship('Trek', back_populates='staff_profile')
 
 class Trek(db.Model):
     __tablename__ = 'trek'
@@ -43,7 +43,7 @@ class Trek(db.Model):
     staff_id = db.Column(db.Integer, db.ForeignKey('staff_profiles.staff_id'),nullable=True)
 
     staff_profile = db.relationship('StaffProfile', back_populates='treks')
-    bookings = db.relationship('Booking', back_populates='trek',cascade="all, delete-orphan")
+    bookings = db.relationship('Booking', back_populates='trek')
 
 class Booking(db.Model):
     __tablename__ = 'booking'

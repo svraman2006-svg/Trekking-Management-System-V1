@@ -6,12 +6,18 @@
     <title>Registration</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
 
 <div class="container">
     <div class="row justify-content-center align-items-center min-vh-100">
         <div class="col-md-6">
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error }}
+            </div>
+            {% endif %}
             <div class="card shadow">
                 <div class="card-header bg-primary text-white text-center">
                     <h3>{{ role.title() }} Registration</h3>
@@ -114,7 +120,7 @@
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
 
 </body>
 </html>
