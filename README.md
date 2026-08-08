@@ -33,6 +33,8 @@ The system allows administrators to manage users, staff members, treks, and book
 
 ## Authentication
 - Flask Sessions
+- Werkzeug password hashing
+- Role-based access control
 
 ---
 
@@ -124,6 +126,21 @@ Tables:
 Relationships are implemented using SQLAlchemy ORM.
 
 ---
+# Database
+
+The application uses SQLite as the database with SQLAlchemy ORM.
+
+The database tables are:
+
+- User
+- StaffProfile
+- Trek
+- Booking
+
+Relationships between the tables are implemented using SQLAlchemy ORM.
+
+The database is created programmatically when the application is initialized.
+---
 
 # Project Structure
 
@@ -142,6 +159,7 @@ Relationships are implemented using SQLAlchemy ORM.
         - index.html
         - login.html
         - register.html
+        - error.html
         - admin/
             - dashboard.html
             - manage_staff.html
@@ -193,6 +211,22 @@ The application performs validation for various user actions, including:
 - Role-based access control
 - Separate dashboards for Admin, Staff, and User
 - Unauthorized users cannot access protected routes
+
+---
+
+## Dependencies
+
+The application uses the following Python packages:
+
+- Flask
+- Flask-SQLAlchemy
+- Werkzeug
+
+Install them using:
+
+```bash
+pip install flask flask-sqlalchemy werkzeug
+```
 
 ---
 
