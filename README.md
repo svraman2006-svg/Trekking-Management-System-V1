@@ -1,5 +1,3 @@
-# 24f2001813
-
 # Trekking Management System
 
 ## Project Overview
@@ -182,8 +180,6 @@ The database is created programmatically when the application is initialized.
             - dashboard.html
             - profile.html
             - view_booking.html
-    - instance/
-        - trekking.db
 
 
 ---
@@ -247,8 +243,6 @@ http://127.0.0.1:5000/
 ---
 
 # Author
-
-**24f2001813**
 
  Sai Venkatraman S
 
